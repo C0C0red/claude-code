@@ -1,15 +1,15 @@
 #!/usr/bin/env bun
 /**
- * Build script for Claude Code from leaked source.
+ * Build script for the reconstructed Workbench CLI.
  *
  * Usage: bun build.ts
  */
 import { $ } from 'bun';
 
-const version = process.env.VERSION || '2.1.88';
+const version = process.env.VERSION || '0.1.0';
 const buildTime = new Date().toISOString();
 
-console.log(`Building Claude Code v${version}...`);
+console.log(`Building Workbench CLI v${version}...`);
 
 const result = await Bun.build({
   entrypoints: ['src/entrypoints/cli.tsx'],
@@ -19,10 +19,13 @@ const result = await Bun.build({
   define: {
     'MACRO.VERSION': JSON.stringify(version),
     'MACRO.BUILD_TIME': JSON.stringify(buildTime),
-    'MACRO.FEEDBACK_CHANNEL': JSON.stringify('#claude-code'),
+    'MACRO.FEEDBACK_CHANNEL': JSON.stringify('#workbench-cli'),
     'MACRO.ISSUES_EXPLAINER': JSON.stringify(
-      'report the issue at https://github.com/anthropics/claude-code/issues',
+      'report the issue in this repository issue tracker',
     ),
+    'MACRO.PACKAGE_URL': JSON.stringify('workbench-cli'),
+    'MACRO.NATIVE_PACKAGE_URL': JSON.stringify('workbench-cli-native'),
+    'MACRO.VERSION_CHANGELOG': JSON.stringify(''),
   },
   external: ['react-devtools-core', 'sharp'],
 });
